@@ -37,3 +37,20 @@ Gmail and PayPal: 2FA on both. Confirm payments inside PayPal itself, never from
   editor that RLS is on for that table and that the function only increments a counter.
 - `style-src` still allows 'unsafe-inline' because the pages use about 70 inline style attributes.
 - Admin login has no second factor inside the site; protect the admin email account with 2FA.
+
+## Admin tools: invite people and reset passwords
+The dashboard has a "Members and invitations" panel (visible only to the admin). It can:
+- Invite someone by email. They get a link that confirms their address and lets them choose their own password. The admin never sees or sets a password.
+- Resend an invitation or a sign-up confirmation.
+- Send a password reset email to an active member.
+
+These actions need Supabase's secret key, so they run in the Cloudflare Worker (`worker.js`), never in the browser. Before doing anything the Worker checks that the caller is signed in, that their confirmed email is on the `ADMIN_EMAILS` list (set in `wrangler.jsonc`), and that their profile role is `admin`. Roles can still only be changed in the Supabase SQL editor.
+
+One-time setup (all in dashboards):
+1. **Secret key.** Supabase > Project Settings > API Keys > copy the secret key (starts with `sb_secret_`). In Cloudflare open Workers & Pages > `academicstrata` > Settings > Variables and Secrets > Add. Choose type **Secret**, name `SUPABASE_SERVICE_ROLE_KEY`, paste the key, save and deploy. Never put this key in GitHub, `config.js` or a chat.
+2. **Redirect URL.** Supabase > Authentication > URL Configuration. Make sure `https://academicstrata.com` is in the Redirect URLs list.
+3. **Custom email sender.** Supabase > Authentication > Emails > SMTP Settings. Without custom SMTP, Supabase only sends to addresses on your own Supabase team and only about 2 emails per hour, so invitations to other people will fail with "Email address not authorized". Use a provider such as Brevo or Resend, verify your sending domain, then raise the email rate limit under Authentication > Rate Limits.
+4. **Invitation email text.** After step 3, edit Authentication > Emails > Templates > "Invite user" so it says Academic Strata. Keep the `{{ .ConfirmationURL }}` link.
+5. **Test.** Invite one of your own other email addresses and open the link. You should be asked to choose a password.
+
+To allow a second admin, add their email to `ADMIN_EMAILS` (comma separated) and make them admin in the SQL editor. Both are required.

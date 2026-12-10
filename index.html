@@ -777,6 +777,19 @@ background:linear-gradient(to bottom,transparent 0,transparent 42%,var(--bg) 80%
 .menu.cc .cc-img img.a{left:33%;top:6px;width:96px;rotate:-5deg}.menu.cc .cc-img img.b{left:50%;top:-4px;width:104px;z-index:1}.menu.cc .cc-img img.c{left:67%;top:6px;width:96px;rotate:5deg}
 .menu.cc a.cc-card:hover .cc-img img:not(.ph){translate:-50% -4px}
 .menu.cc .cc-img>svg{position:absolute;inset:0;margin:auto;width:46px;height:46px;fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.mm-note{margin:0 0 14px;color:var(--muted);font-size:14px;line-height:1.6;max-width:720px}
+.mm-msg{margin:10px 0;min-height:20px;font-size:14px;color:var(--muted)}.mm-msg.mm-bad{color:#b00020;font-weight:600}
+.mm-bar{margin-top:18px}
+.mm-scroll{overflow-x:auto;margin-top:8px}
+.mm-table{width:100%;border-collapse:collapse;font-size:14px}
+.mm-table th{text-align:left;font-weight:600;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--line,rgba(0,0,0,.12));white-space:nowrap}
+.mm-table td{padding:10px;border-bottom:1px solid var(--line,rgba(0,0,0,.08));vertical-align:top}
+.mm-sub{color:var(--muted);font-size:13px;margin-top:2px}
+.mm-chip{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap;background:rgba(0,0,0,.06)}
+.mm-ok{background:rgba(14,107,92,.14);color:var(--accent)}.mm-wait{background:rgba(180,120,0,.15);color:#8a5a00}.mm-warn{background:rgba(176,0,32,.1);color:#b00020}
+.mm-admin{margin-left:8px;background:rgba(0,0,0,.08)}
+.mm-actions{white-space:nowrap}.mm-act{padding:6px 12px;font-size:13px}
+.mm-empty{color:var(--muted);font-size:14px}
 .cc-img>svg.tm-ico{width:96px;height:56px}
 .cc-img .tm-back{fill:color-mix(in srgb,var(--accent) 10%,var(--surface))}
 .cc-img .tm-front{fill:color-mix(in srgb,var(--accent) 24%,var(--surface))}
@@ -1105,6 +1118,12 @@ nav .menu.mega.cc a.cc-btn:hover,nav .menu.mega.cc a.cc-btn:focus-visible{paddin
 <div class="admin"><h2>Page text</h2><p style="font-size:14px">Edit the wording of the About, Services and Team pages. Leave a box unchanged to keep its current text.</p><div id="petext"></div><div class="row" style="margin-top:12px"><button class="btn" id="pesave">Save text</button></div><div id="pem" role="status" style="margin-top:10px;font-size:14px"></div></div>
 <div class="admin"><h2>Premium orders</h2><p style="font-size:14px">When a student pays through PayPal, check the payment in your PayPal account. Make sure the amount is exactly $1.00 USD and the payment is completed, then press Unlock. Each order shows the student's email and the guide.</p><div id="orders"></div></div>
 <div class="admin"><h2>Premium access</h2><div class="row"><label>Member email<input id="ge" type="email"></label><button class="btn" id="gy">Grant</button><button class="btn alt" id="gn">Revoke</button></div><div id="gm" role="status" style="margin-top:10px;font-size:14px;color:var(--muted)"></div></div>
+<div class="admin" id="members"><h2>Members and invitations</h2>
+<p class="mm-note">Invite someone by email. They receive a link that confirms their address and lets them choose their own password, so you never see it. You can also send a password reset email to any active member.</p>
+<div class="row"><label>Full name (optional)<input id="mnm" maxlength="120" autocomplete="off"></label><label>Email<input id="mem" type="email" maxlength="254" autocomplete="off"></label><button class="btn" id="mgo" type="button">Send invitation</button></div>
+<div id="mmsg" class="mm-msg" role="status"></div>
+<div class="row mm-bar"><label>Search members<input id="mq" type="search" placeholder="Search by email or name" autocomplete="off"></label><button class="btn alt" id="mref" type="button">Refresh</button></div>
+<div id="mlist"></div></div>
 <div class="admin"><h2>Messages</h2><div id="msgs"></div></div>
 <div class="admin"><h2>Subscribers</h2><div id="subs"></div></div></div></section>
 
@@ -1570,6 +1589,7 @@ You agree that the original English text shall prevail in the case of a dispute.
 <div class="fb"><div><a href="/terms">© 2026 Academic Strata. All rights reserved</a><span class="fl"><a href="/privacy">Privacy Policy</a><a href="/terms">Terms &amp; Conditions</a><a href="/cookies">Cookie Policy</a><button type="button" id="cks">Cookie Settings</button></span></div></div>
 </footer>
 <button id="totop" aria-label="Back to top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
+<script src="/members.js"></script>
 <script src="/app.js"></script>
 </body>
 </html>

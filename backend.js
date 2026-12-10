@@ -7,7 +7,7 @@
   if (!ok) {
     window.claude = { use: async function () { return null; } };
     var fail = async function () { throw new Error("The site is not connected to its database yet. Add your Supabase URL and key to config.js (see README, step 1)."); };
-    window.SS = { signIn: fail, signUp: fail, signOut: fail, url: fail, grant: fail, reset: fail, setPassword: fail, google: fail };
+    window.SS = { signIn: fail, signUp: fail, signOut: fail, url: fail, grant: fail, reset: fail, setPassword: fail, google: fail, admin: fail };
     window.addEventListener("DOMContentLoaded", function () {
       var b = document.createElement("div");
       b.setAttribute("role", "alert");
@@ -17,8 +17,15 @@
     });
     return;
   }
+  var invited = /[#&?]type=invite(?:&|$)/.test(location.hash + location.search);
   var sb = supabase.createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY);
-  sb.auth.onAuthStateChange(function (ev) { if (ev === "PASSWORD_RECOVERY") { window.__pwrec = true; window.dispatchEvent(new Event("pwrecovery")); } });
+  sb.auth.onAuthStateChange(function (ev, sess) {
+    var fromInvite = invited && !!sess && (ev === "SIGNED_IN" || ev === "INITIAL_SESSION");
+    if ((ev === "PASSWORD_RECOVERY" || fromInvite) && !window.__pwrec) {
+      window.__pwrec = true; window.__invited = fromInvite;
+      window.dispatchEvent(new Event("pwrecovery"));
+    }
+  });
   var session = null, profile = null;
   var ready = (async function () {
     try {
@@ -94,6 +101,16 @@
     reset: async function (email) { var r = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname }); if (r.error) throw r.error; return {}; },
     setPassword: async function (password) { var r = await sb.auth.updateUser({ password: password }); if (r.error) throw r.error; return {}; },
     signOut: async function () { await sb.auth.signOut(); location.reload(); },
+    admin: async function (method, path, body) {
+      var s = await sb.auth.getSession();
+      if (!s.data.session) throw new Error("Please sign in again.");
+      var init = { method: method, headers: { Authorization: "Bearer " + s.data.session.access_token } };
+      if (body) { init.headers["Content-Type"] = "application/json"; init.body = JSON.stringify(body); }
+      var r = await fetch(path, init), j = {};
+      try { j = await r.json(); } catch (e) {}
+      if (!r.ok) throw new Error(j.error || "That did not work. Try again.");
+      return j;
+    },
     url: async function (path, download) {
       var r = await sb.storage.from("files").createSignedUrl(path, 120, download ? { download: true } : undefined);
       if (r.error) throw r.error; return r.data.signedUrl;

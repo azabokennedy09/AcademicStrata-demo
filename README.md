@@ -73,3 +73,6 @@ Important about the PayPal button (hosted button ID 3QWVK4RSGYDE6, set in `app.j
 
 ## Security hardening (update 3)
 Run `update-3-security.sql` once in the Supabase SQL Editor (after `setup.sql`). It limits form spam, locks uploads to each member's own folder, and stops approved files from being swapped. See `SECURITY.md` for the full list and the dashboard steps you must do yourself.
+
+## Admin tools
+The dashboard can invite members and send password resets. See `SECURITY.md`, section "Admin tools", for the one-time setup (a Cloudflare secret and custom email sending in Supabase).
