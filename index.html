@@ -777,19 +777,6 @@ background:linear-gradient(to bottom,transparent 0,transparent 42%,var(--bg) 80%
 .menu.cc .cc-img img.a{left:33%;top:6px;width:96px;rotate:-5deg}.menu.cc .cc-img img.b{left:50%;top:-4px;width:104px;z-index:1}.menu.cc .cc-img img.c{left:67%;top:6px;width:96px;rotate:5deg}
 .menu.cc a.cc-card:hover .cc-img img:not(.ph){translate:-50% -4px}
 .menu.cc .cc-img>svg{position:absolute;inset:0;margin:auto;width:46px;height:46px;fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.mm-note{margin:0 0 14px;color:var(--muted);font-size:14px;line-height:1.6;max-width:720px}
-.mm-msg{margin:10px 0;min-height:20px;font-size:14px;color:var(--muted)}.mm-msg.mm-bad{color:#b00020;font-weight:600}
-.mm-bar{margin-top:18px}
-.mm-scroll{overflow-x:auto;margin-top:8px}
-.mm-table{width:100%;border-collapse:collapse;font-size:14px}
-.mm-table th{text-align:left;font-weight:600;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--line,rgba(0,0,0,.12));white-space:nowrap}
-.mm-table td{padding:10px;border-bottom:1px solid var(--line,rgba(0,0,0,.08));vertical-align:top}
-.mm-sub{color:var(--muted);font-size:13px;margin-top:2px}
-.mm-chip{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap;background:rgba(0,0,0,.06)}
-.mm-ok{background:rgba(14,107,92,.14);color:var(--accent)}.mm-wait{background:rgba(180,120,0,.15);color:#8a5a00}.mm-warn{background:rgba(176,0,32,.1);color:#b00020}
-.mm-admin{margin-left:8px;background:rgba(0,0,0,.08)}
-.mm-actions{white-space:nowrap}.mm-act{padding:6px 12px;font-size:13px}
-.mm-empty{color:var(--muted);font-size:14px}
 .cc-img>svg.tm-ico{width:96px;height:56px}
 .cc-img .tm-back{fill:color-mix(in srgb,var(--accent) 10%,var(--surface))}
 .cc-img .tm-front{fill:color-mix(in srgb,var(--accent) 24%,var(--surface))}
@@ -804,6 +791,83 @@ background:linear-gradient(to bottom,transparent 0,transparent 42%,var(--bg) 80%
 nav .menu.mega.cc a.cc-btn{display:inline-flex;align-items:center;margin:26px 0 0;padding:12px 20px;border-radius:12px;background:var(--accent);color:var(--onaccent);font-size:15px;font-weight:600;line-height:1.2}
 nav .menu.mega.cc a.cc-btn:hover,nav .menu.mega.cc a.cc-btn:focus-visible{padding:12px 20px;background:color-mix(in srgb,var(--accent) 86%,var(--ink));color:var(--onaccent)}
 }
+.mm-note{margin:0 0 14px;color:var(--muted);font-size:14px;line-height:1.6;max-width:720px}
+.mm-msg{margin:10px 0;min-height:20px;font-size:14px;color:var(--muted)}.mm-msg.mm-bad{color:#b00020;font-weight:600}
+.mm-bar{margin-top:18px}
+.mm-scroll{overflow-x:auto;margin-top:8px}
+.mm-table{width:100%;border-collapse:collapse;font-size:14px}
+.mm-table th{text-align:left;font-weight:600;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--line,rgba(0,0,0,.12));white-space:nowrap}
+.mm-table td{padding:10px;border-bottom:1px solid var(--line,rgba(0,0,0,.08));vertical-align:top}
+.mm-sub{color:var(--muted);font-size:13px;margin-top:2px}
+.mm-chip{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap;background:rgba(0,0,0,.06)}
+.mm-ok{background:rgba(14,107,92,.14);color:var(--accent)}.mm-wait{background:rgba(180,120,0,.15);color:#8a5a00}.mm-warn{background:rgba(176,0,32,.1);color:#b00020}
+.mm-admin{margin-left:8px;background:rgba(0,0,0,.08)}
+.mm-actions{white-space:nowrap}.mm-act{padding:6px 12px;font-size:13px}
+.mm-empty{color:var(--muted);font-size:14px}
+
+/* Admin dashboard */
+#dashboard{--adc:color-mix(in srgb,var(--surface) 72%,transparent);--adgold:color-mix(in srgb,var(--goldbg) 62%,var(--surface));--adsage:color-mix(in srgb,var(--accent) 16%,var(--surface));--adneu:color-mix(in srgb,var(--ink) 7%,var(--surface))}
+.ad-shell{display:grid;grid-template-columns:230px minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:30px;overflow:hidden;background:var(--bg);background:radial-gradient(900px 520px at 0% 100%,color-mix(in srgb,var(--goldbg) 24%,transparent),transparent 70%),radial-gradient(700px 420px at 100% 0%,color-mix(in srgb,var(--accent) 10%,transparent),transparent 70%),var(--bg)}
+.ad-shell.ad-collapsed{grid-template-columns:78px minmax(0,1fr)}
+.ad-side{display:flex;flex-direction:column;gap:6px;padding:20px 14px;border-right:1px solid var(--line);background:color-mix(in srgb,var(--surface) 40%,transparent);min-width:0}
+.ad-brand{display:flex;align-items:center;gap:10px;padding:0 6px 16px}.ad-logo img{height:34px;width:auto}.ad-logo{display:inline-flex}.ad-logo .lg-d{display:none}[data-theme="dark"] .ad-logo .lg-l{display:none}[data-theme="dark"] .ad-logo .lg-d{display:inline}.ad-bn{font:600 15px 'DM Sans',system-ui,sans-serif;flex:1;white-space:nowrap}
+.ad-col-b{border:0;background:none;color:var(--muted);cursor:pointer;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;padding:0}.ad-col-b:hover{color:var(--accent)}
+.ad-nav{display:flex;flex-direction:column;gap:4px}.ad-tools2{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}.ad-foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
+.ad-ni{display:flex;align-items:center;gap:12px;width:100%;padding:11px 14px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:500 15px 'DM Sans',system-ui,sans-serif;cursor:pointer;text-decoration:none;text-align:left;transition:background-color .2s ease,color .2s ease}
+.ad-ni:hover,.ad-ni:focus-visible{background:color-mix(in srgb,var(--surface) 70%,transparent);color:var(--accent)}.ad-ni[aria-current="true"]{background:var(--surface);color:var(--accent);box-shadow:0 8px 18px -12px rgba(14,107,92,.5);font-weight:600}
+.ad-ico{width:20px;height:20px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ad-collapsed .ad-bn,.ad-collapsed .ad-ni span{display:none}.ad-collapsed .ad-brand{flex-direction:column;padding-bottom:10px}.ad-collapsed .ad-ni{justify-content:center;padding:11px}.ad-collapsed .ad-col-b .ad-ico{transform:rotate(180deg)}
+.ad-main{min-width:0;padding:20px 22px 24px}
+.ad-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.ad-search{display:flex;flex-direction:row;align-items:center;gap:10px;flex:1;min-width:200px;max-width:460px;padding:0 18px;height:48px;border-radius:999px;background:var(--surface);background:var(--adc);border:1px solid color-mix(in srgb,var(--surface) 60%,var(--line));color:var(--muted)}
+.ad-search input{flex:1;min-width:0;min-height:0;width:auto;height:100%;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;outline:0;background:transparent;font:400 15px 'DM Sans',system-ui,sans-serif;color:var(--ink)}.ad-search{font-weight:400;margin:0}
+.ad-bar-r{display:flex;align-items:center;gap:12px}
+.ad-bell{position:relative;width:48px;height:48px;border-radius:50%;border:1px solid color-mix(in srgb,var(--surface) 60%,var(--line));background:var(--surface);background:var(--adc);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+.ad-bd{position:absolute;top:11px;right:12px;width:9px;height:9px;border-radius:50%;background:var(--goldbg);border:2px solid var(--surface)}.ad-bd[hidden]{display:none}
+.ad-usrw{position:relative}.ad-usr{display:flex;align-items:center;gap:10px;padding:4px 14px 4px 4px;height:48px;border-radius:999px;border:1px solid color-mix(in srgb,var(--surface) 60%,var(--line));background:var(--surface);background:var(--adc);color:var(--ink);cursor:pointer;font-family:inherit}
+.ad-un{display:flex;flex-direction:column;text-align:left;line-height:1.2}.ad-un b{font:600 14px 'DM Sans',sans-serif}.ad-un small{color:var(--muted);font-size:12px}
+.ad-me{position:relative;display:block;width:40px;height:40px}.ad-av{position:relative;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;overflow:hidden;background:var(--accent);color:var(--onaccent);font-weight:700}
+.ad-av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}.ad-on{position:absolute;right:0;bottom:0;width:10px;height:10px;border-radius:50%;background:#2ea043;border:2px solid var(--surface)}
+.ad-menu{position:absolute;right:0;top:56px;z-index:5;min-width:180px;padding:6px;border-radius:18px;background:var(--surface);border:1px solid var(--line);box-shadow:0 18px 34px -18px rgba(0,0,0,.35)}.ad-menu[hidden]{display:none}
+.ad-menu a,.ad-menu button{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border:0;border-radius:12px;background:none;color:var(--ink);font:500 14px 'DM Sans',sans-serif;cursor:pointer;text-decoration:none;text-align:left}.ad-menu a:hover,.ad-menu button:hover{background:var(--adneu)}
+.ad-card{background:var(--surface);background:var(--adc);border:1px solid color-mix(in srgb,var(--surface) 60%,var(--line));border-radius:26px;padding:20px;box-shadow:0 18px 34px -28px rgba(14,107,92,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);min-width:0}
+.ad-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}.ad-ch h2{margin:0;font:600 19px 'DM Sans',system-ui,sans-serif;display:flex;align-items:center;gap:8px}
+.ad-count{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 8px;border-radius:13px;background:color-mix(in srgb,var(--goldbg) 40%,var(--surface));font:600 13px 'DM Sans',sans-serif;color:var(--ink)}
+.ad-seg{display:inline-flex;gap:4px;padding:3px;border-radius:999px;background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.ad-seg button{border:0;background:transparent;color:var(--ink);padding:7px 15px;border-radius:999px;font:500 13px 'DM Sans',sans-serif;cursor:pointer}.ad-seg button[aria-pressed="true"]{background:var(--accent);color:var(--onaccent)}
+.ad-selw{position:relative;display:inline-flex;align-items:center}.ad-selw .ad-ico{position:absolute;right:12px;width:15px;height:15px;pointer-events:none}
+.ad-sel{min-height:0;appearance:none;-webkit-appearance:none;border:0;border-radius:999px;padding:9px 34px 9px 16px;background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink);font:500 13px 'DM Sans',sans-serif;cursor:pointer;width:auto;margin:0}
+.ad-ov{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:18px;align-items:start}.ad-left{display:flex;flex-direction:column;gap:18px;min-width:0}.ad-two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px}
+.ad-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.ad-tile{padding:16px;border-radius:20px;background:var(--adneu);display:flex;flex-direction:column;gap:14px;min-width:0}.ad-tile.ad-hi{background:var(--adgold)}
+.ad-tr{display:flex;align-items:flex-start;justify-content:space-between;gap:6px}.ad-tile .n{font:400 34px/1 'Newsreader',Georgia,serif}.ad-tile .l{font-size:14px;color:var(--ink)}
+.ad-chip{display:inline-block;padding:3px 9px;border-radius:999px;background:var(--surface);font:600 12px 'DM Sans',sans-serif;white-space:nowrap}.ad-chip.up{color:#1a7f37}.ad-chip.down{color:#c2410c}.ad-chip.flat{color:var(--muted)}
+.ad-hr{height:1px;background:var(--line);margin:18px -20px}
+.ad-diag{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:end}
+.ad-vbars{display:flex;gap:8px;align-items:stretch;height:170px}.ad-vb{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;padding:6px 0;border-radius:16px;background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.ad-vl{font-size:11px;color:var(--muted)}.ad-vf{width:100%;border-radius:14px;background:color-mix(in srgb,var(--accent) 62%,var(--surface))}
+.ad-leg2{display:grid;grid-template-columns:1fr;gap:6px;align-content:end}.ad-lg{display:flex;justify-content:space-between;gap:8px;font-size:14px;min-width:0}.ad-lg span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ad-lg b{font-weight:500;color:var(--muted)}
+.ad-legs{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px}.ad-leg{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}.ad-leg i{width:9px;height:9px;border-radius:50%;display:inline-block}.ad-leg .c1{background:var(--accent)}.ad-leg .c2{background:var(--goldbg)}.ad-leg .c3{background:color-mix(in srgb,var(--ink) 55%,transparent)}
+.ad-chart{position:relative}.ad-svg{width:100%;height:auto;display:block;touch-action:pan-y}.ad-grid-l{stroke:var(--line);stroke-dasharray:3 4}.ad-ax{fill:var(--muted);font-size:10px}
+.ad-line{fill:none;stroke-width:2.2;stroke-linecap:round}.ad-l1{stroke:var(--accent)}.ad-l2{stroke:var(--goldbg)}.ad-l3{stroke:var(--ink);stroke-opacity:.5;stroke-dasharray:5 5}
+.ad-area{stroke:none}.ad-a1{fill:color-mix(in srgb,var(--accent) 13%,transparent)}.ad-a2{fill:color-mix(in srgb,var(--goldbg) 18%,transparent)}.ad-cur{stroke:var(--ink);stroke-opacity:.4;stroke-dasharray:3 3}
+.ad-dot{stroke-width:2}.ad-dot.ad-l1{fill:var(--accent);stroke:var(--surface)}.ad-dot.ad-l2{fill:var(--goldbg);stroke:var(--surface)}.ad-dot.ad-l3{fill:var(--ink);stroke:var(--surface);stroke-opacity:1;stroke-dasharray:none}
+.ad-tip{position:absolute;top:4px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 12px;border-radius:12px;font-size:12px;display:flex;flex-direction:column;gap:2px;pointer-events:none;white-space:nowrap}.ad-tip[hidden]{display:none}
+.ad-row{display:flex;align-items:center;gap:12px;padding:8px 10px;margin-bottom:8px;border-radius:18px;background:var(--adneu)}.ad-rowt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}.ad-rowt b{font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ad-rowt small{color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ad-circ{flex:0 0 auto;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--adsage);color:var(--accent)}
+.ad-dots{border:0;background:none;color:var(--muted);cursor:pointer;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;padding:0}.ad-dots:hover{background:var(--surface);color:var(--ink)}.ad-dots .ad-ico{fill:currentColor;stroke:none}
+.ad-sched{padding-bottom:14px}.ad-datebar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-2px -20px 12px;padding:0 20px 12px;border-bottom:1px solid var(--line);font:500 14px 'DM Sans',sans-serif;flex-wrap:wrap}
+.ad-tl{max-height:640px;overflow:auto;padding-right:2px}.ad-now{position:relative;height:26px;margin:0 0 8px}.ad-now::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px dashed var(--ink);opacity:.7}.ad-nowp{position:relative;display:inline-block;padding:3px 12px;border-radius:999px;background:var(--ink);color:var(--bg);font:600 12px 'DM Sans',sans-serif}
+.ad-ev{display:grid;grid-template-columns:56px minmax(0,1fr);gap:8px;margin-bottom:10px}.ad-et{display:flex;flex-direction:column;font-size:12px;color:var(--muted);padding-top:6px;position:relative}.ad-et small{font-size:11px}.ad-et::after{content:"";position:absolute;right:10px;top:26px;bottom:-14px;border-right:1px solid var(--line)}
+.ad-evc{display:flex;gap:10px;padding:12px;border-radius:20px;min-width:0}.tone-gold{background:var(--adgold)}.tone-sage{background:var(--adsage)}.tone-neutral{background:var(--adneu)}
+.ad-evi{flex:0 0 auto;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg)}.ad-evi .ad-ico{width:18px;height:18px}
+.ad-evb{display:flex;flex-direction:column;gap:3px;min-width:0;align-items:flex-start}.ad-evb b{font-weight:600;font-size:14px;overflow-wrap:anywhere}.ad-evb small{color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.ad-tag{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--surface);font:600 11px 'DM Sans',sans-serif}.ad-clk{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--ink)}.ad-clk .ad-ico{width:14px;height:14px}
+.ad-sub{margin:10px 0 0;color:var(--muted);font-size:14px}
+.ad-view .admin{border:1px solid color-mix(in srgb,var(--surface) 60%,var(--line));border-radius:26px;padding:22px;margin:0 0 18px;background:var(--surface);background:var(--adc);box-shadow:0 18px 34px -28px rgba(14,107,92,.5)}.ad-view .admin h2{margin:0 0 12px;font:600 19px 'DM Sans',system-ui,sans-serif}
+@media (max-width:1180px){.ad-ov{grid-template-columns:1fr}.ad-tl{max-height:none}}
+@media (max-width:900px){.ad-two{grid-template-columns:1fr}.ad-tiles{grid-template-columns:repeat(2,1fr)}.ad-diag{grid-template-columns:1fr}}
+@media (max-width:760px){.ad-shell,.ad-shell.ad-collapsed{grid-template-columns:1fr;border-radius:22px}.ad-side{flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px;padding:12px;border-right:0;border-bottom:1px solid var(--line)}.ad-brand{display:none}.ad-nav{flex-direction:row;flex-wrap:wrap}.ad-tools2,.ad-foot{margin:0;padding:0;border:0}.ad-ni{width:auto;padding:9px 12px;font-size:14px}.ad-ni .ad-ico{display:none}.ad-main{padding:14px}.ad-un{display:none}}
+
 
 /* Logo: the green one on light pages, the white one on dark backgrounds */
 .logo img{display:block;width:auto;height:40px}
@@ -1113,19 +1177,67 @@ nav .menu.mega.cc a.cc-btn:hover,nav .menu.mega.cc a.cc-btn:focus-visible{paddin
 <p style="margin-top:20px;color:var(--muted)">More team members will be introduced soon.</p>
 </section>
 
-<section id="dashboard" data-page hidden><h1>Admin</h1><div id="dashgate" class="msg">Admins only. Please sign in with an admin account.</div><div id="dashbody" hidden>
-<p style="font-size:14px;margin:0 0 12px">Blog posts are written and managed on the <a href="/blog" style="text-decoration:underline">Blog page</a>.</p>
-<div class="admin"><h2>Page text</h2><p style="font-size:14px">Edit the wording of the About, Services and Team pages. Leave a box unchanged to keep its current text.</p><div id="petext"></div><div class="row" style="margin-top:12px"><button class="btn" id="pesave">Save text</button></div><div id="pem" role="status" style="margin-top:10px;font-size:14px"></div></div>
+<section id="dashboard" data-page hidden>
+<div id="dashgate" class="msg"><h1>Admin</h1><p style="margin:0">Admins only. Please sign in with an admin account.</p></div>
+<div id="dashbody" hidden>
+<div class="ad-shell" id="adshell">
+<aside class="ad-side">
+<div class="ad-brand"><span class="ad-logo"><img class="lg-l" src="/logo/academic-strata-logo.png" alt="" width="67" height="46"><img class="lg-d" src="/logo/academic-strata-logo-white.png" alt="" width="67" height="46"></span><span class="ad-bn">Academic Strata</span><button class="ad-col-b" id="adcollapse" type="button" aria-label="Collapse the menu" aria-expanded="true"><svg class="ad-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 17l-5-5 5-5M18 17l-5-5 5-5"/></svg></button></div>
+<div class="ad-nav" role="navigation" aria-label="Admin sections"><button class="ad-ni" type="button" data-go="overview" aria-current="false" title="Dashboard"><svg class="ad-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg><span>Dashboard</span></button><button class="ad-ni" type="button" data-go="orders" aria-current="false" title="Orders"><svg class="ad-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.6"/><path d="M2 10h20M6 15h4"/></svg><span>Orders</span></button><button class="ad-ni" type="button" data-go="members" aria-current="false" title="Members"><svg class="ad-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.4c2.2.7 3.5 2.6 3.5 5.6"/></svg><span>Members</span></button><button class="ad-ni" type="button" data-go="messages" aria-current="false" title="Messages"><svg class="ad-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg><span>Messages</span></button><button class="ad-ni" type="button" data-go="content" aria-current="false" title="Content"><svg class="ad-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span>Content</span></button></div>
+<div class="ad-nav ad-tools2" role="navigation" aria-label="Shortcuts"><a class="ad-ni" href="/resources" title="Review files"><svg class="ad-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg><span>Review files</span></a><a class="ad-ni" href="/blog" title="Blog"><svg class="ad-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span>Blog</span></a></div>
+<div class="ad-nav ad-foot"><a class="ad-ni" href="/" title="Back to the site"><svg class="ad-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>Back to site</span></a><button class="ad-ni" id="adsignout" type="button" title="Sign out"><svg class="ad-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg><span>Sign out</span></button></div>
+</aside>
+<div class="ad-main">
+<header class="ad-bar">
+<label class="ad-search"><svg class="ad-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="adsearch" type="search" placeholder="Search members by name or email" autocomplete="off" aria-label="Search members"></label>
+<div class="ad-bar-r"><button class="ad-bell" id="adbell" type="button" data-go="orders" aria-label="Premium orders waiting"><svg class="ad-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><i class="ad-bd" id="adbelld" hidden></i></button>
+<div class="ad-usrw"><button class="ad-usr" id="adusr" type="button" aria-haspopup="true"><span class="ad-me"><span class="ad-av" id="adme"></span><i class="ad-on"></i></span><span class="ad-un"><b id="adname">Admin</b><small id="adrole">Admin</small></span><svg class="ad-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<div class="ad-menu" id="admenu" hidden><a href="/"><svg class="ad-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>Back to site</a><button type="button" id="adsignout2"><svg class="ad-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg>Sign out</button></div></div></div>
+</header>
+
+<div class="ad-view" id="adv-overview">
+<div class="ad-ov">
+<div class="ad-left">
+<div class="ad-card"><div class="ad-ch"><h2>Statistics</h2><div class="ad-seg" data-seg="stat"><button type="button" data-v="week" aria-pressed="true">Week</button><button type="button" data-v="month" aria-pressed="false">Month</button><button type="button" data-v="year" aria-pressed="false">Year</button></div></div>
+<div class="ad-tiles"><div class="ad-tile ad-hi"><div class="ad-tr"><span class="n" id="t1n">–</span><span class="ad-chip flat" id="t1c">–</span></div><div class="l">Orders waiting</div></div><div class="ad-tile"><div class="ad-tr"><span class="n" id="t2n">–</span><span class="ad-chip flat" id="t2c">–</span></div><div class="l">Members</div></div><div class="ad-tile"><div class="ad-tr"><span class="n" id="t3n">–</span><span class="ad-chip flat" id="t3c">–</span></div><div class="l">Resources</div></div><div class="ad-tile"><div class="ad-tr"><span class="n" id="t4n">–</span><span class="ad-chip flat" id="t4c">–</span></div><div class="l">Messages</div></div></div>
+<div class="ad-hr"></div>
+<div class="ad-ch"><h2>Resources by subject</h2><span class="ad-selw"><select class="ad-sel" id="adsort"><option value="desc">Most resources</option><option value="asc">Fewest resources</option><option value="az">A to Z</option></select><svg class="ad-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></div>
+<div class="ad-diag"><div class="ad-vbars" id="advbars"></div><div class="ad-leg2" id="adleg"></div></div></div>
+<div class="ad-two">
+<div class="ad-card"><div class="ad-ch"><h2>New members <span class="ad-count" id="adactn">0</span></h2><div class="ad-seg" data-seg="chart"><button type="button" data-v="week" aria-pressed="true">Week</button><button type="button" data-v="month" aria-pressed="false">Month</button><button type="button" data-v="year" aria-pressed="false">Year</button></div></div><div class="ad-chart" id="adchart"></div>
+<div class="ad-legs"><span class="ad-leg"><i class="c1"></i>Members</span><span class="ad-leg"><i class="c2"></i>Messages</span><span class="ad-leg"><i class="c3"></i>Orders</span></div></div>
+<div class="ad-card"><div class="ad-ch"><h2>Members <span class="ad-count" id="admc">0</span></h2><span class="ad-selw"><select class="ad-sel" id="admf"><option value="all">All</option><option value="active">Active</option><option value="pending">Pending</option><option value="premium">Premium</option></select><svg class="ad-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></div><div id="adlist"></div></div>
+</div>
+</div>
+<div class="ad-card ad-sched"><div class="ad-ch"><h2>Latest activity</h2><div class="ad-seg" data-seg="feed"><button type="button" data-v="today" aria-pressed="true">Today</button><button type="button" data-v="week" aria-pressed="false">This week</button></div></div>
+<div class="ad-datebar"><span id="addate">Today</span><span class="ad-selw"><select class="ad-sel" id="adfeedf"><option value="all">All activity</option><option value="orders">Orders</option><option value="messages">Messages</option><option value="members">Members</option></select><svg class="ad-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></div>
+<div class="ad-tl" id="adtl"></div></div>
+</div>
+</div>
+
+<div class="ad-view" id="adv-orders" hidden>
 <div class="admin"><h2>Premium orders</h2><p style="font-size:14px">When a student pays through PayPal, check the payment in your PayPal account. Make sure the amount is exactly $1.00 USD and the payment is completed, then press Unlock. Each order shows the student's email and the guide.</p><div id="orders"></div></div>
 <div class="admin"><h2>Premium access</h2><div class="row"><label>Member email<input id="ge" type="email"></label><button class="btn" id="gy">Grant</button><button class="btn alt" id="gn">Revoke</button></div><div id="gm" role="status" style="margin-top:10px;font-size:14px;color:var(--muted)"></div></div>
+</div>
+<div class="ad-view" id="adv-members" hidden>
 <div class="admin" id="members"><h2>Members and invitations</h2>
 <p class="mm-note">Invite someone by email. They receive a link that confirms their address and lets them choose their own password, so you never see it. You can also send a password reset email to any active member.</p>
 <div class="row"><label>Full name (optional)<input id="mnm" maxlength="120" autocomplete="off"></label><label>Email<input id="mem" type="email" maxlength="254" autocomplete="off"></label><button class="btn" id="mgo" type="button">Send invitation</button></div>
 <div id="mmsg" class="mm-msg" role="status"></div>
 <div class="row mm-bar"><label>Search members<input id="mq" type="search" placeholder="Search by email or name" autocomplete="off"></label><button class="btn alt" id="mref" type="button">Refresh</button></div>
 <div id="mlist"></div></div>
+</div>
+<div class="ad-view" id="adv-messages" hidden>
 <div class="admin"><h2>Messages</h2><div id="msgs"></div></div>
-<div class="admin"><h2>Subscribers</h2><div id="subs"></div></div></div></section>
+<div class="admin"><h2>Subscribers</h2><div id="subs"></div></div>
+</div>
+<div class="ad-view" id="adv-content" hidden>
+<p class="ad-sub" style="margin:0 0 12px">Blog posts are written and managed on the <a href="/blog" style="text-decoration:underline">Blog page</a>.</p>
+<div class="admin"><h2>Page text</h2><p style="font-size:14px">Edit the wording of the About, Services and Team pages. Leave a box unchanged to keep its current text.</p><div id="petext"></div><div class="row" style="margin-top:12px"><button class="btn" id="pesave">Save text</button></div><div id="pem" role="status" style="margin-top:10px;font-size:14px"></div></div>
+</div>
+</div>
+</div>
+</div></section>
 
 <section id="resource" data-page hidden class="legal"><div id="resView"></div></section>
 
@@ -1590,6 +1702,7 @@ You agree that the original English text shall prevail in the case of a dispute.
 </footer>
 <button id="totop" aria-label="Back to top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
 <script src="/members.js"></script>
+<script src="/dashboard.js"></script>
 <script src="/app.js"></script>
 </body>
 </html>

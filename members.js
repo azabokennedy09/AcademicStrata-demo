@@ -98,6 +98,7 @@
         var r = await window.SS.admin("GET", "/api/admin/users");
         users = (r.users || []).slice().sort(function (a, b) { return String(b.created_at || "").localeCompare(String(a.created_at || "")); });
         more = !!r.more; render();
+        window.dispatchEvent(new CustomEvent("members-loaded", { detail: users }));
       } catch (e) {
         list.textContent = ""; list.appendChild(el("p", "mm-empty", (e && e.message) || "Could not load the members."));
       }

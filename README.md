@@ -76,3 +76,6 @@ Run `update-3-security.sql` once in the Supabase SQL Editor (after `setup.sql`).
 
 ## Admin tools
 The dashboard can invite members and send password resets. See `SECURITY.md`, section "Admin tools", for the one-time setup (a Cloudflare secret and custom email sending in Supabase).
+
+## Admin dashboard
+The dashboard (`dashboard.js` and the `#dashboard` section of `index.html`) shows statistics, resources by subject, a trend chart, a members list and a timeline of recent orders, messages and sign-ups. It reads the same data the site already uses, and only the admin sees it. To show a name and photo for another admin, add them to the `ADMINS` list at the top of `dashboard.js`.
