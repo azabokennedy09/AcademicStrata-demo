@@ -38,10 +38,12 @@ c.appendChild(b);if(locked&&ords[r.id]==="pending"){var pn=el("p","","Payment pe
 if(isEditor){var ed=el("button","chip","Edit");ed.onclick=function(){editRes(r,c)};c.appendChild(ed);var d=el("button","chip","Remove");d.onclick=async function(){if(!d.dataset.sure){d.dataset.sure="1";d.textContent="Click again to confirm";setTimeout(function(){d.dataset.sure="";d.textContent="Remove"},4000);return}try{await db.collection("resources").doc(r.id).delete();items=items.filter(function(x){return x.id!==r.id});render();if(assets&&r.assetId)assets.delete(r.assetId).catch(function(){})}catch(e){d.textContent="Could not remove"}};c.appendChild(d)}
 L.appendChild(c)});}
 function filters(){var F=document.getElementById("filters");F.textContent="";
-function chip(t,on,fn){var b=el("button","chip"+(on?" on":""),t);b.onclick=fn;F.appendChild(b)}
-[["all","All"],["free","Free"],["premium","Premium"]].forEach(function(p){chip(p[1],filter===p[0],function(){filter=p[0];render()})});
-chip("All subjects",subj==="all",function(){subj="all";render()});
-var seen={};items.forEach(function(r){if(r.subject&&!seen[r.subject]){seen[r.subject]=1;chip(r.subject,subj===r.subject,function(){subj=r.subject;render()})}});var br=el("span","");br.style.cssText="flex-basis:100%;height:0";F.appendChild(br);chip("All types",rcat==="all",function(){rcat="all";render()});RCATS.forEach(function(n){chip(n,rcat===n,function(){rcat=n;render()})})}
+function group(title,cls){var g=el("div","rf-grp "+cls);g.setAttribute("role","group");g.setAttribute("aria-label",title);g.appendChild(el("div","rf-label",title));var w=el("div","rf-chips");g.appendChild(w);F.appendChild(g);return w}
+function chip(w,t,on,fn){var b=el("button","chip"+(on?" on":""),t);b.onclick=fn;w.appendChild(b)}
+var ga=group("Access","rf-a");[["all","All"],["free","Free"],["premium","Premium"]].forEach(function(p){chip(ga,p[1],filter===p[0],function(){filter=p[0];render()})});
+var gs=group("Subject","rf-s");chip(gs,"All subjects",subj==="all",function(){subj="all";render()});
+var seen={};items.forEach(function(r){if(r.subject&&!seen[r.subject]){seen[r.subject]=1;chip(gs,r.subject,subj===r.subject,function(){subj=r.subject;render()})}});
+var gt=group("Type","rf-t");chip(gt,"All types",rcat==="all",function(){rcat="all";render()});RCATS.forEach(function(n){chip(gt,n,rcat===n,function(){rcat=n;render()})})}
 var CATS=["Lesson Notes","Articles","News and Updates","Global News"],catSel=window.__bcat||"all";
 var CSLUG={"Lesson Notes":"blog-lesson-notes","Articles":"blog-articles","News and Updates":"blog-news","Global News":"blog-global-news"};
 var CDESC={"Lesson Notes":"Topic notes and summaries for your revision.","Articles":"Study advice, guides and features for learners and teachers.","News and Updates":"Announcements and updates from Academic Strata.","Global News":"Education news from around the world."};
